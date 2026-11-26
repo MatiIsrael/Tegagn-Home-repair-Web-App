@@ -157,8 +157,8 @@ export const RegisterPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Role Toggle Selector */}
-        <div className="grid grid-cols-2 gap-4">
+        {/* Role Toggle Selector — stacks on mobile, side-by-side on tablet+ */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link
             to="/register/customer"
             className={`p-4 rounded-2xl border-2 transition-all flex items-center gap-3 ${
