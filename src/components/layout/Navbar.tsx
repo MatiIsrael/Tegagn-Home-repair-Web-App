@@ -63,9 +63,12 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     if (!showNavMenu) return;
     const handleClickOutside = (event: MouseEvent) => {
-      if (navMenuRef.current && !navMenuRef.current.contains(event.target as Node)) {
-        setShowNavMenu(false);
-      }
+      const target = event.target as Node;
+      // Ignore clicks inside ANY home-page nav menu container (there can be a
+      // desktop + mobile copy rendered at once)
+      const containers = Array.from(document.querySelectorAll('header [data-navmenu]'));
+      if (containers.some((c) => c.contains(target))) return;
+      setShowNavMenu(false);
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setShowNavMenu(false);
@@ -185,7 +188,7 @@ export const Navbar: React.FC = () => {
       </Link>
 
       {/* Navigation menu next to Login */}
-      <div className="relative" ref={navMenuRef}>
+      <div className="relative" ref={navMenuRef} data-navmenu>
         <button
           type="button"
           onClick={() => setShowNavMenu(!showNavMenu)}
