@@ -206,7 +206,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="First Name"
                 type="text"
-                placeholder="e.g. Bethlehem"
+               
                 required
                 value={formData.firstName}
                 onChange={(e) => handleInputChange('firstName', e.target.value)}
@@ -216,7 +216,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="Last Name"
                 type="text"
-                placeholder="e.g. Assefa"
+               
                 required
                 value={formData.lastName}
                 onChange={(e) => handleInputChange('lastName', e.target.value)}
@@ -228,7 +228,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="Email Address"
                 type="email"
-                placeholder="name@example.com"
+               
                 required
                 value={formData.email}
                 onChange={(e) => handleInputChange('email', e.target.value)}
@@ -239,7 +239,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="Mobile Phone"
                 type="tel"
-                placeholder="+251 91 123 4567"
+               
                 required
                 value={formData.phone}
                 onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -262,7 +262,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="Neighborhood / Subcity"
                 type="text"
-                placeholder="E.g. Bole, Kazanchis, CMC"
+               
                 required
                 value={formData.neighborhood}
                 onChange={(e) => handleInputChange('neighborhood', e.target.value)}
@@ -274,7 +274,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="Password"
                 type="password"
-                placeholder="Min 8 characters"
+               
                 required
                 value={formData.password}
                 onChange={(e) => handleInputChange('password', e.target.value)}
@@ -286,7 +286,7 @@ export const CustomerSignUpPage: React.FC = () => {
               <FormInput
                 label="Confirm Password"
                 type="password"
-                placeholder="Repeat password"
+               
                 required
                 value={formData.confirmPassword}
                 onChange={(e) => handleInputChange('confirmPassword', e.target.value)}

@@ -218,7 +218,7 @@ export const RebackModal: React.FC<RebackModalProps> = ({
               <textarea
                 value={customNotes}
                 onChange={(e) => setCustomNotes(e.target.value)}
-                placeholder="Share any additional details about the technician's delay..."
+               
                 rows={2}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-900 dark:text-white"
               />

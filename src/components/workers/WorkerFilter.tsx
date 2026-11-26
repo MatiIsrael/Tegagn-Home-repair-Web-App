@@ -79,7 +79,7 @@ export const WorkerFilter: React.FC<WorkerFilterProps> = ({
             <input
               id="filter-keywords"
               type="text"
-              placeholder={t('searchKeywordsPlaceholder')}
+             
               value={filters.search || ''}
               onChange={(e) => onChange({ ...filters, search: e.target.value })}
               className="w-full text-sm pl-9 pr-8 py-2 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"

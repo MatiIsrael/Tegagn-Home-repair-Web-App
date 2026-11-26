@@ -214,7 +214,7 @@ export const RateReviewModal: React.FC<RateReviewModalProps> = ({
                 rows={3}
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder={`Share any specific details about the repair quality, arrival time, or equipment used...`}
+               
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none leading-relaxed"
               />
             </div>

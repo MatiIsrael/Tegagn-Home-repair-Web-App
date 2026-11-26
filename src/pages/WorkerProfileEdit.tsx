@@ -237,7 +237,7 @@ export const WorkerProfileEdit: React.FC = () => {
           <div className="flex gap-2">
             <input
               type="text"
-              placeholder="Add skill (e.g. Copper Piping, Pressure Valves)..."
+             
               value={newSkill}
               onChange={(e) => setNewSkill(e.target.value)}
               className="flex-1 text-sm px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -279,7 +279,7 @@ export const WorkerProfileEdit: React.FC = () => {
           <div className="flex gap-2">
             <input
               type="text"
-              placeholder="Add license / qualification title..."
+             
               value={newCert}
               onChange={(e) => setNewCert(e.target.value)}
               className="flex-1 text-sm px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"

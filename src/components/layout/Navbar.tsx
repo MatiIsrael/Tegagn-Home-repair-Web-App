@@ -17,6 +17,7 @@ import {
   Sparkles,
   Star,
   HelpCircle,
+  MessageSquare,
   Compass,
   PlusCircle,
   Camera,
@@ -123,7 +124,7 @@ export const Navbar: React.FC = () => {
       ? [
           { name: 'My Orders', path: '/customer/dashboard?tab=orders', icon: <ShoppingBag className="w-4 h-4 text-amber-500" /> },
           { name: 'Rate Pros', path: '/customer/dashboard?tab=rate', icon: <Star className="w-4 h-4 text-amber-500" /> },
-          { name: '24/7 Support', path: '/customer/dashboard?tab=support', icon: <HelpCircle className="w-4 h-4 text-amber-500" /> }
+          { name: 'AI Chat', path: '/customer/dashboard?tab=support', icon: <MessageSquare className="w-4 h-4 text-amber-500" /> },
         ]
       : []),
     ...(!isHomePage && (isWorkerContext || (storedUser && storedUser.role === 'worker'))
@@ -192,8 +193,8 @@ export const Navbar: React.FC = () => {
 
           {/* Right Header Area: Language/Nightmode Controls + Supabase + Auth */}
           <div className="hidden md:flex items-center gap-3">
-            {/* The 3-Language (EN / አማ / ORO) & Night Mode Switcher */}
-            <LanguageThemeControls />
+            {/* The 3-Language (EN / አማ / ORO) & Night Mode Switcher — landing page only */}
+            {isHomePage && <LanguageThemeControls />}
 
             {/* Desktop Auth Buttons */}
             {storedUser ? (
@@ -208,7 +209,6 @@ export const Navbar: React.FC = () => {
                   }
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 transition-colors"
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>
                     {storedUser.firstName ? storedUser.firstName : storedUser.email.split('@')[0]}
                   </span>
@@ -245,7 +245,7 @@ export const Navbar: React.FC = () => {
 
           {/* Mobile Right Controls */}
           <div className="flex md:hidden items-center gap-2">
-            <LanguageThemeControls />
+            {isHomePage && <LanguageThemeControls />}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-navy-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-accent-500 cursor-pointer"

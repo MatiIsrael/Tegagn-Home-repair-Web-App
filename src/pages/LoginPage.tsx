@@ -185,7 +185,7 @@ export const LoginPage: React.FC = () => {
             <FormInput
               label={t('emailAddress')}
               type="email"
-              placeholder="you@example.com"
+             
               required
               value={email}
               onChange={(e) => {
@@ -199,7 +199,7 @@ export const LoginPage: React.FC = () => {
             <FormInput
               label={t('password')}
               type="password"
-              placeholder="••••••••"
+             
               required
               value={password}
               onChange={(e) => {

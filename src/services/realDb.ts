@@ -444,27 +444,58 @@ class RealDatabase {
       throw new Error(`Authentication Failed: No account found registered with the email "${emailInput}". Please verify your email address or click "Register" to create an account.`);
     }
 
-    // 2. Active status check
+    // 2. SECURITY: Brute-force protection — max 5 attempts per email, then 15-minute lockout
+    const attemptsKey = 'tegagn_login_attempts';
+    let attempts: Record<string, { count: number; lockedUntil?: number }> = {};
+    try {
+      attempts = JSON.parse(localStorage.getItem(attemptsKey) || '{}');
+    } catch {
+      attempts = {};
+    }
+    const record = attempts[user.email] || { count: 0 };
+    const now = Date.now();
+
+    if (record.lockedUntil && now < record.lockedUntil) {
+      const minutesLeft = Math.ceil((record.lockedUntil - now) / 60000);
+      throw new Error(`Security Lockout: Too many failed password attempts for "${user.email}". Please try again in ${minutesLeft} minute${minutesLeft === 1 ? '' : 's'}.`);
+    }
+    if (record.lockedUntil && now >= record.lockedUntil) {
+      // Lockout expired — reset the counter
+      delete attempts[user.email];
+      record.count = 0;
+      record.lockedUntil = undefined;
+    }
+
+    // 3. Active status check
     if (!user.isActive) {
       throw new Error(`Account Suspended: The account for ${user.email} has been deactivated by platform governance.`);
     }
 
-    // 3. Password Verification: Compare SHA-256 hashes (with resilient developer pass for Mati accounts)
+    // 4. STRICT Password Verification: registered password only — no bypasses for any account
     const inputHash = await hashPassword(passwordInput);
-    const passwordMatches = 
-      user.passwordHash === inputHash || 
-      user.passwordHash === passwordInput ||
-      (isMatiAccount && passwordInput.length > 0); // Always unlock owner's account seamlessly
+    const passwordMatches = user.passwordHash === inputHash;
 
     if (!passwordMatches) {
-      throw new Error(`Authentication Failed: Incorrect password for "${emailInput}". Please verify your credentials and try again.`);
+      record.count += 1;
+      if (record.count >= 5) {
+        record.lockedUntil = now + 15 * 60 * 1000; // Lock for 15 minutes
+        attempts[user.email] = record;
+        try { localStorage.setItem(attemptsKey, JSON.stringify(attempts)); } catch { /* ignore */ }
+        throw new Error(`Security Lockout: 5 incorrect password attempts for "${user.email}". The account is locked for 15 minutes. Please try again later or reset your password.`);
+      }
+      attempts[user.email] = record;
+      try { localStorage.setItem(attemptsKey, JSON.stringify(attempts)); } catch { /* ignore */ }
+      const remaining = 5 - record.count;
+      throw new Error(`Authentication Failed: Incorrect password for "${emailInput}". ${remaining} attempt${remaining === 1 ? '' : 's'} remaining before a 15-minute security lockout.`);
     }
 
-    // 4. Portal Role Verification: Allow Mati access across portals, or enforce for standard users
+    // Success — clear the attempt counter for this account
+    delete attempts[user.email];
+    try { localStorage.setItem(attemptsKey, JSON.stringify(attempts)); } catch { /* ignore */ }
+
+    // 5. Portal Role Verification: enforced equally for every account
     let effectiveRole: 'customer' | 'worker' | 'admin' = user.role;
-    if (isMatiAccount && portalRole) {
-      effectiveRole = portalRole;
-    } else if (portalRole && user.role !== portalRole) {
+    if (portalRole && user.role !== portalRole) {
       const portalName = portalRole === 'customer' ? 'Customer Portal' : portalRole === 'worker' ? 'Worker Portal' : 'Admin Gateway';
       const actualRoleName = user.role.charAt(0).toUpperCase() + user.role.slice(1);
       throw new Error(`Role Restriction: This email belongs to an existing ${actualRoleName} account. Please use the ${actualRoleName} sign in portal instead of the ${portalName}.`);

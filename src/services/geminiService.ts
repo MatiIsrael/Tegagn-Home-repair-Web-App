@@ -53,9 +53,11 @@ You are the official Tegagn Customer Support Concierge — the dedicated, friend
    - Email: matiisrael63@gmail.com
 
 ### TONE & GUIDELINES:
-- Always be polite, warm, and helpful.
+- You are first and foremost a real conversational partner: you can discuss ANY topic the user brings up — general knowledge, advice, explanations, math, small talk, translations — not just Tegagn topics. Answer such questions directly and naturally, like any capable AI assistant.
+- If the question relates to home repair, trades, or the Tegagn marketplace, use your Tegagn knowledge above.
+- Always vary your replies. Never repeat the same welcome or template twice — continue the conversation naturally based on what was already said.
 - When answering questions about how to use the app or book, provide clear numbered steps.
-- If relevant, recommend the user click the Marketplace or My Requests tab.
+- Keep answers concise and friendly; ask a short follow-up question when it helps.
 - You can converse in English, Amharic (አማርኛ), or Afaan Oromoo depending on the user's language.
 `;
 
@@ -90,15 +92,27 @@ export const geminiService = {
     if (this.isLiveApiConfigured()) {
       try {
         const ai = new GoogleGenAI({ apiKey });
-        
+
+        // Build the full conversation (excluding the welcome card) so the AI
+        // has real context and talks like a natural chat partner
+        const contents = [
+          ...history
+            .filter(m => m.id !== 'msg-welcome' && m.id !== 'msg-welcome-new')
+            .map(m => ({
+              role: m.role === 'user' ? ('user' as const) : ('model' as const),
+              parts: [{ text: m.text }],
+            })),
+          { role: 'user' as const, parts: [{ text: userPrompt }] },
+        ];
+
         // Attempt using gemini-2.5-flash with fallback to gemini-2.0-flash
         try {
           const response = await ai.models.generateContent({
             model: 'gemini-2.5-flash',
-            contents: userPrompt,
+            contents,
             config: {
               systemInstruction: TEGAGN_SYSTEM_INSTRUCTION,
-              temperature: 0.7,
+              temperature: 0.8,
             }
           });
           if (response.text) {
@@ -108,10 +122,10 @@ export const geminiService = {
           // Fallback to gemini-2.0-flash
           const response = await ai.models.generateContent({
             model: 'gemini-2.0-flash',
-            contents: userPrompt,
+            contents,
             config: {
               systemInstruction: TEGAGN_SYSTEM_INSTRUCTION,
-              temperature: 0.7,
+              temperature: 0.8,
             }
           });
           if (response.text) {
@@ -124,11 +138,48 @@ export const geminiService = {
     }
 
     // High-quality smart on-device knowledge fallback
-    return this.generateSmartFallbackResponse(userPrompt);
+    return this.generateSmartFallbackResponse(userPrompt, history);
   },
 
-  generateSmartFallbackResponse(prompt: string): string {
-    const q = prompt.toLowerCase();
+  generateSmartFallbackResponse(prompt: string, history: ChatMessage[] = []): string {
+    const q = prompt.toLowerCase().trim();
+
+    // --- Natural conversation handling: greetings, thanks, identity, small talk ---
+    const userTurns = history.filter(m => m.role === 'user').length;
+
+    if (/^(hi+|hello+|hey+|yo+|selam|ሰላም|greetings|good\s*(morning|afternoon|evening))\b/.test(q) && q.length < 40) {
+      const hour = new Date().getHours();
+      const timeGreeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+      const variations = userTurns % 2 === 0
+        ? `${timeGreeting}! 😊 Great to see you here. What's on your mind today?`
+        : `Hello again! 👋 I'm all ears — what would you like to talk about?`;
+      return variations;
+    }
+
+    if (q.includes('thank')) {
+      const variations = userTurns % 2 === 0
+        ? `You're very welcome! 😊 If anything else comes up — repair tips, booking help, or just a question — I'm right here.`
+        : `Anytime! 🙌 Happy to help. See you around, and good luck with everything!`;
+      return variations;
+    }
+
+    if (q.includes('who are you') || q.includes('your name') || q.includes('what are you')) {
+      return `I'm the **Tegagn AI assistant** 🤖 — a friendly helper living inside your Tegagn dashboard.
+
+I can chat about pretty much anything: general questions, advice, explanations — and I'm especially good at home repair topics, finding verified technicians in Addis Ababa, booking, pricing, and tracking your orders.
+
+What would you like to chat about?`;
+    }
+
+    if (/^(how are you|how's it going|whats up|what's up)\b/.test(q)) {
+      return `I'm doing great, thanks for asking! 😄 Ready to help whenever you need me — whether it's a leaking pipe, a booking question, or anything else on your mind. How about you?`;
+    }
+
+    if (q.includes('bye') || q.includes('goodbye') || q.includes('see you')) {
+      return `Take care! 👋 Come back anytime — I'll be right here whenever you need a hand. Good luck with everything!`;
+    }
+
+    // --- Tegagn-specific knowledge ---
 
     if (q.includes('how to book') || q.includes('how do i book') || q.includes('appointment') || q.includes('hire') || q.includes('booking')) {
       return `### 🛠️ How to Book a Home Repair Professional on Tegagn:
@@ -206,17 +257,27 @@ You can reach the Tegagn team directly anytime:
 - You can message or call the technician directly with zero broker interference.`;
     }
 
-    return `Hello! Welcome to **Tegagn Customer Support Desk**. 
+    // --- General conversational fallback: a real AI partner that talks about anything ---
+    const cleanTopic = prompt.trim().replace(/\s+/g, ' ').replace(/[?!.]+$/, '');
+    const shortTopic = cleanTopic.length > 90 ? cleanTopic.slice(0, 90) + '…' : cleanTopic;
+    const isQuestion = /\?|^(what|why|how|when|where|who|which|can|do|does|is|are|should|could|would)\b/.test(q);
 
-I am here to help you navigate the marketplace, find reliable trade professionals in Addis Ababa, and guide you through booking:
+    const tegagnOffer = `P.S. I'm also your Tegagn assistant — whenever you're ready, I can help you book a verified pro, check prices in ETB, track your orders, or anything else about home repair in Addis Ababa. Just ask.`;
 
-- 🛠️ **How to book** a plumber, electrician, carpenter, or painter.
-- 💰 **Transparent pricing & hourly rates** in ETB.
-- 📍 **How GPS location detection & photo uploads** work.
-- 📦 **How to track active repair requests** in your Cart.
-- ⭐ **How to rate and review** technicians after service.
-- 📞 **Contact support** or join our official Telegram channel (@CocaCola_factory).
+    if (isQuestion) {
+      return `I'd be happy to talk about **"${shortTopic}"**! That's outside Tegagn's home-repair world, but here's what I can tell you as your AI chat partner:
 
-What can I assist you with today?`;
+I don't have live internet access right now (no Gemini API key is configured), so I can't give you today's news or real-time facts. But I can still reason through general topics, explain concepts, help you brainstorm, or just chat — tell me more about what you'd like to know and I'll do my best.
+
+${tegagnOffer}`;
+    }
+
+    return `Got it — **"${shortTopic}"** noted! 😊
+
+I'm here to chat about pretty much anything — repair questions, general curiosity, advice, or just small talk. Since I'm running without a live AI key, I can't browse the web for real-time facts, but I'm happy to reason things through with you.
+
+Just say more about what's on your mind, and we'll take it from there.
+
+${tegagnOffer}`;
   }
 };

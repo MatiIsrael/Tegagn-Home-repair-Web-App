@@ -328,7 +328,7 @@ export const CartPage: React.FC = () => {
                   required
                   value={checkoutData.phone}
                   onChange={(e) => setCheckoutData({ ...checkoutData, phone: e.target.value })}
-                  placeholder="+251 91 123 4567"
+                 
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium"
                 />
               </div>

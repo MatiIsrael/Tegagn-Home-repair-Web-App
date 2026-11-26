@@ -49,11 +49,11 @@ export const RegisterPage: React.FC = () => {
     setErrorMessage(null);
 
     if (!formData.email.trim() || !formData.password) {
-      setErrorMessage('Email and password are required.');
+      setErrorMessage('Almost there! We just need your email and a password to create your account.');
       return;
     }
     if (formData.password !== formData.confirmPassword) {
-      setErrorMessage('Passwords do not match.');
+      setErrorMessage("The two passwords don't match yet — double-check them and try again.");
       return;
     }
 
@@ -150,10 +150,10 @@ export const RegisterPage: React.FC = () => {
             <Wrench className="w-6 h-6 text-accent-500" />
           </div>
           <h1 className="text-3xl font-extrabold text-navy-950 tracking-tight">
-            Create Your Tegagn Account
+            Welcome to Tegagn 👋
           </h1>
           <p className="text-sm text-slate-500 mt-2">
-            Join thousands of homeowners and independent trade professionals.
+            Setting up takes less than a minute — free to join, no credit card, no paperwork.
           </p>
         </div>
 
@@ -174,7 +174,7 @@ export const RegisterPage: React.FC = () => {
             </div>
             <div>
               <div className="font-bold text-sm text-navy-950">Customer</div>
-              <div className="text-xs text-slate-500">I want to hire pros</div>
+              <div className="text-xs text-slate-500">I need something fixed at home</div>
             </div>
           </Link>
 
@@ -193,7 +193,7 @@ export const RegisterPage: React.FC = () => {
             </div>
             <div>
               <div className="font-bold text-sm text-navy-950">Trade Pro</div>
-              <div className="text-xs text-slate-500">I offer repair services</div>
+              <div className="text-xs text-slate-500">I fix things for a living</div>
             </div>
           </Link>
         </div>
@@ -213,7 +213,7 @@ export const RegisterPage: React.FC = () => {
               <FormInput
                 label="First Name"
                 type="text"
-                placeholder="Abebe"
+               
                 required
                 value={formData.firstName}
                 onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
@@ -222,7 +222,7 @@ export const RegisterPage: React.FC = () => {
               <FormInput
                 label="Last Name"
                 type="text"
-                placeholder="Tadesse"
+               
                 required
                 value={formData.lastName}
                 onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
@@ -233,8 +233,9 @@ export const RegisterPage: React.FC = () => {
               <FormInput
                 label="Email Address"
                 type="email"
-                placeholder="abebe@example.com"
+               
                 required
+                helperText="Bookings and receipts will be sent here"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 leftIcon={<Mail className="w-4 h-4" />}
@@ -243,8 +244,9 @@ export const RegisterPage: React.FC = () => {
               <FormInput
                 label="Phone Number"
                 type="tel"
-                placeholder="+251 91 123 4567"
+               
                 required
+                helperText="So pros or clients can reach you quickly"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 leftIcon={<Phone className="w-4 h-4" />}
@@ -255,32 +257,33 @@ export const RegisterPage: React.FC = () => {
             {role === 'worker' && (
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-4">
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Professional Trade Credentials
+                  A little about your work
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Select
-                    label="Primary Trade Craft"
+                    label="Your main trade"
                     options={tradeOptions}
                     value={formData.trade}
                     onChange={(e) => setFormData({ ...formData, trade: e.target.value })}
                   />
 
                   <FormInput
-                    label="Years of Trade Experience"
+                    label="Years of experience"
                     type="number"
                     min="1"
                     max="50"
                     required
+                    helperText="Rough numbers are fine"
                     value={formData.experienceYears}
                     onChange={(e) => setFormData({ ...formData, experienceYears: e.target.value })}
                   />
                 </div>
 
                 <FormInput
-                  label="City / Primary Service Region"
+                  label="Where do you mainly work?"
                   type="text"
-                  placeholder="E.g. Addis Ababa (Bole, Kazanchis)"
+                 
                   required
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
@@ -293,8 +296,9 @@ export const RegisterPage: React.FC = () => {
               <FormInput
                 label="Password"
                 type="password"
-                placeholder="At least 8 characters"
+               
                 required
+                helperText="A mix of letters and numbers works best"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 leftIcon={<Lock className="w-4 h-4" />}
@@ -303,7 +307,7 @@ export const RegisterPage: React.FC = () => {
               <FormInput
                 label="Confirm Password"
                 type="password"
-                placeholder="Repeat password"
+               
                 required
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
@@ -311,25 +315,27 @@ export const RegisterPage: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-start gap-2 pt-2">
+            <div className="flex items-start gap-3 p-3.5 bg-slate-50/70 border border-slate-200/70 rounded-xl">
               <input
                 type="checkbox"
-                required
                 id="terms"
-                className="mt-1 rounded text-brand-600 focus:ring-brand-500 border-slate-300"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 cursor-pointer accent-orange-500"
               />
-              <label htmlFor="terms" className="text-xs text-slate-600">
-                I agree to the <a href="#" className="text-brand-600 underline">Terms of Service</a>, marketplace code of conduct, and privacy policy.
+              <label htmlFor="terms" className="text-xs text-slate-600 leading-relaxed cursor-pointer">
+                I've read the <a href="#" className="text-brand-600 underline font-medium">Terms</a> and{' '}
+                <a href="#" className="text-brand-600 underline font-medium">Privacy Policy</a>. The short
+                version: treat people fairly, and we'll always be in your corner.
               </label>
             </div>
 
             <Button
               type="submit"
-              variant="primary"
+              variant="accent"
               size="lg"
-              className="w-full justify-center shadow-md shadow-brand-500/20"
+              isLoading={isSubmitting}
+              className="w-full justify-center shadow-md shadow-accent-500/25"
             >
-              Complete Registration as {role === 'customer' ? 'Customer' : 'Service Professional'}
+              {isSubmitting ? 'Creating your account…' : 'Create My Free Account'}
             </Button>
           </form>
         </Card>

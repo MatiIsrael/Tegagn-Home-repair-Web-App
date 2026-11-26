@@ -326,7 +326,7 @@ export const ServiceManagementPage: React.FC = () => {
           <FormInput
             label="Service Title"
             type="text"
-            placeholder="E.g. Under-Sink Faucet & Pipe Replacement"
+           
             required
             value={newServiceForm.title}
             onChange={(e) => {
@@ -353,7 +353,7 @@ export const ServiceManagementPage: React.FC = () => {
               type="number"
               min="10"
               max="2000"
-              placeholder="E.g. 75"
+             
               required
               value={newServiceForm.price}
               onChange={(e) => {
@@ -368,7 +368,7 @@ export const ServiceManagementPage: React.FC = () => {
           <FormInput
             label="Typical Duration Estimate"
             type="text"
-            placeholder="E.g. 1 - 2 hours"
+           
             value={newServiceForm.durationEstimate}
             onChange={(e) => {
               setNewServiceForm({ ...newServiceForm, durationEstimate: e.target.value });
@@ -381,7 +381,7 @@ export const ServiceManagementPage: React.FC = () => {
           <FormTextarea
             label="Service Scope & What's Included"
             rows={3}
-            placeholder="Describe what parts of the task are included, diagnostic inspection, and warranty terms..."
+           
             required
             value={newServiceForm.description}
             onChange={(e) => {

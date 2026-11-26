@@ -34,13 +34,8 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
       {
         id: 'msg-welcome',
         role: 'model',
-        text: `👋 Hello **${customerName}**! Welcome to **Tegagn 24/7 Support Desk**.\n\nI can answer anything about how our home repair marketplace works, including:\n- 🛠️ **How to book** a verified plumber, electrician, carpenter, or painter\n- 💰 **Hourly rates** and pricing in Addis Ababa (ETB)\n- 📍 **GPS location detection** and uploading problem photos\n- 📦 **Tracking your requests** in your Cart\n- ⭐ **Rating and reviewing** technicians\n\nHow can I help you today?`,
+        text: `👋 Hello **${customerName}**! Welcome to **Tegagn AI Chat**.\n\nHow can I help you today?`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        suggestedActions: [
-          { label: 'Explore Marketplace', action: 'marketplace' },
-          { label: 'View My Requests (Cart)', action: 'bookings' },
-          { label: 'Official Telegram', action: 'telegram' }
-        ]
       }
     ];
   });
@@ -223,8 +218,6 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
     });
   };
 
-  const isLive = geminiService.isLiveApiConfigured();
-
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       
@@ -238,7 +231,7 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                  Tegagn 24/7 Support Desk
+                  Tegagn AI Chat
                 </h2>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300">Live Help</span>
               </div>
@@ -250,15 +243,6 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
 
           {/* Status & Settings Button */}
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border ${
-              isLive 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400'
-                : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
-            }`}>
-              <span className={`w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-amber-500'} animate-pulse`} />
-              <span>{isLive ? 'Live Support Active' : 'Help Desk Online'}</span>
-            </div>
-
             <button
               type="button"
               onClick={() => setShowKeyModal(true)}
@@ -415,7 +399,7 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about how to book, prices, or services in Addis Ababa..."
+             
               disabled={isLoading}
               className="flex-1 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all shadow-xs"
             />
@@ -431,7 +415,7 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
             </Button>
           </form>
           <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 px-1">
-            <span>Tegagn Verified Homeowner Protection & 24/7 Support</span>
+            <span>Tegagn AI Chat • Verified Homeowner Protection</span>
             <button
               type="button"
               onClick={() => setShowKeyModal(true)}
@@ -480,7 +464,7 @@ export const CustomerAiAgent: React.FC<CustomerAiAgentProps> = ({
                   type="password"
                   value={apiKeyInput}
                   onChange={(e) => setApiKeyInput(e.target.value)}
-                  placeholder="AIzaSy..."
+                 
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                 />
                 <p className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">

@@ -662,7 +662,7 @@ export const WorkerDashboard: React.FC = () => {
                   required
                   value={newPost.title}
                   onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
-                  placeholder="e.g. Copper Pipe Overhaul & Silent Booster Pump Installation"
+                 
                   className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white"
                 />
               </div>
@@ -747,7 +747,7 @@ export const WorkerDashboard: React.FC = () => {
                   type="url"
                   value={newPost.imageUrl.startsWith('data:') ? '' : newPost.imageUrl}
                   onChange={(e) => setNewPost({ ...newPost, imageUrl: e.target.value })}
-                  placeholder="https://images.unsplash.com/photo-..."
+                 
                   className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-300"
                 />
               </div>
@@ -784,7 +784,7 @@ export const WorkerDashboard: React.FC = () => {
                   type="text"
                   value={newPost.duration}
                   onChange={(e) => setNewPost({ ...newPost, duration: e.target.value })}
-                  placeholder="e.g. 2 hours / 1 day"
+                 
                   className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500"
                 />
               </div>
@@ -800,7 +800,7 @@ export const WorkerDashboard: React.FC = () => {
                 rows={4}
                 value={newPost.description}
                 onChange={(e) => setNewPost({ ...newPost, description: e.target.value })}
-                placeholder="Explain what was wrong, replacement parts installed, techniques used, and quality warranty offered..."
+               
                 className="w-full p-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500"
               />
             </div>
@@ -826,7 +826,7 @@ export const WorkerDashboard: React.FC = () => {
                   required
                   value={newPost.location}
                   onChange={(e) => setNewPost({ ...newPost, location: e.target.value })}
-                  placeholder="e.g. Bole Medhanialem, Addis Ababa"
+                 
                   className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500"
                 />
                 <p className="text-[10px] text-slate-400 mt-1 font-mono">
@@ -846,7 +846,7 @@ export const WorkerDashboard: React.FC = () => {
                     required
                     value={newPost.workerPhone}
                     onChange={(e) => setNewPost({ ...newPost, workerPhone: e.target.value })}
-                    placeholder="+251 91 123 4567"
+                   
                     className="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 font-mono"
                   />
                 </div>
@@ -1299,7 +1299,7 @@ export const WorkerDashboard: React.FC = () => {
                 value={profileData.serviceAreas}
                 onChange={(e) => setProfileData({ ...profileData, serviceAreas: e.target.value })}
                 className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                placeholder="Bole, Kazanchis, Sarbet, CMC, Piassa"
+               
               />
             </div>
 
@@ -1399,7 +1399,7 @@ export const WorkerDashboard: React.FC = () => {
                   type="text"
                   value={newPost.title}
                   onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
-                  placeholder="e.g. Copper Pipe Overhaul & Silent Water Booster Installation"
+                 
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium focus:ring-2 focus:ring-amber-500 focus:bg-white"
                   required
                 />
@@ -1413,7 +1413,7 @@ export const WorkerDashboard: React.FC = () => {
                   value={newPost.description}
                   onChange={(e) => setNewPost({ ...newPost, description: e.target.value })}
                   rows={3}
-                  placeholder="Describe the problem, materials used, and how you solved it..."
+                 
                   className="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs leading-relaxed focus:ring-2 focus:ring-amber-500 focus:bg-white"
                   required
                 />
@@ -1443,7 +1443,7 @@ export const WorkerDashboard: React.FC = () => {
                     type="text"
                     value={newPost.duration}
                     onChange={(e) => setNewPost({ ...newPost, duration: e.target.value })}
-                    placeholder="e.g. 3 hours / 1 day"
+                   
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 focus:bg-white"
                   />
                 </div>
@@ -1458,7 +1458,7 @@ export const WorkerDashboard: React.FC = () => {
                     type="text"
                     value={newPost.location}
                     onChange={(e) => setNewPost({ ...newPost, location: e.target.value })}
-                    placeholder="e.g. Bole Medhanialem, Addis Ababa"
+                   
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 focus:bg-white"
                   />
                 </div>

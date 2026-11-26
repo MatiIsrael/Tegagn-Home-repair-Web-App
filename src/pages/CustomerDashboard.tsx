@@ -354,36 +354,12 @@ export const CustomerDashboard: React.FC = () => {
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <HelpCircle className="w-4 h-4" />
-            <span>24/7 Support</span>
-            <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${
-              selectedTab === 'ai'
-                ? 'bg-slate-950 text-emerald-400'
-                : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
-            }`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Online
-            </span>
+            <Sparkles className="w-4 h-4" />
+            <span>AI Chat</span>
           </button>
         </div>
 
-        {/* User Pill Badge on Right (matching '👤 Mati Israel') + Sign Out */}
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-xs font-bold shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            <span>👤 {customerDisplayName}</span>
-          </div>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-rose-600 hover:border-rose-300 dark:hover:border-rose-900/50 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all cursor-pointer"
-            title="Sign Out"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
-          </button>
-        </div>
-
+        {/* Tab pills only — user name & Sign Out live in the navbar, no duplicates here */}
       </div>
 
       {/* 2. TAB 1: MARKETPLACE (Matching Screenshot 1 Layout with Warm Amber Accent) */}
@@ -407,7 +383,7 @@ export const CustomerDashboard: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search services or trade specialists... (try: 'pipe repair' or 'circuit breaker')"
+             
               className="w-full pl-12 pr-28 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-slate-100 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
             />
             <div className="absolute right-3 flex items-center">
@@ -503,7 +479,7 @@ export const CustomerDashboard: React.FC = () => {
 
                         {/* Availability Meta */}
                         <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          Available: <strong className="text-emerald-600 dark:text-emerald-400">Available Now</strong> • {worker.experienceYears} yrs exp
+                          Available: <span className="text-slate-600 dark:text-slate-400">Available Now</span> • {worker.experienceYears} yrs exp
                         </div>
 
                         {/* Price (Large & Warm Amber) */}
@@ -798,7 +774,7 @@ export const CustomerDashboard: React.FC = () => {
                   type="text"
                   value={bookingFormData.serviceTitle}
                   onChange={(e) => setBookingFormData({ ...bookingFormData, serviceTitle: e.target.value })}
-                  placeholder="e.g. Water pipe leaking under sink, light fixture install..."
+                 
                   className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium focus:ring-2 focus:ring-amber-500 focus:bg-white dark:focus:bg-slate-900"
                   required
                 />
@@ -817,7 +793,7 @@ export const CustomerDashboard: React.FC = () => {
                     required
                     value={bookingFormData.customerPhone}
                     onChange={(e) => setBookingFormData({ ...bookingFormData, customerPhone: e.target.value })}
-                    placeholder="+251 91 123 4567"
+                   
                     className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:bg-white dark:focus:bg-slate-900"
                   />
                 </div>

@@ -579,7 +579,7 @@ export const WorkerDetailPage: React.FC = () => {
               <FormInput
                 label={t('preferredTime')}
                 type="text"
-                placeholder="E.g. 10:00 AM"
+               
                 required
                 value={bookingForm.time}
                 onChange={(e) => {
@@ -593,7 +593,7 @@ export const WorkerDetailPage: React.FC = () => {
             <FormTextarea
               label={t('describeIssueJob')}
               rows={3}
-              placeholder="E.g. Leaking pipe under bathroom sink, water turns off slowly..."
+             
               required
               value={bookingForm.serviceDescription}
               onChange={(e) => {
@@ -608,7 +608,7 @@ export const WorkerDetailPage: React.FC = () => {
               <FormInput
                 label={t('fullName')}
                 type="text"
-                placeholder="Abebe Bikila"
+               
                 required
                 value={bookingForm.customerName}
                 onChange={(e) => {
@@ -621,7 +621,7 @@ export const WorkerDetailPage: React.FC = () => {
               <FormInput
                 label={t('yourContactPhone')}
                 type="tel"
-                placeholder="+251 91 123 4567"
+               
                 required
                 value={bookingForm.customerPhone}
                 onChange={(e) => {
@@ -635,7 +635,7 @@ export const WorkerDetailPage: React.FC = () => {
             <FormInput
               label={t('jobLocation')}
               type="text"
-              placeholder="Bole, Addis Ababa"
+             
               required
               value={bookingForm.customerAddress}
               onChange={(e) => {

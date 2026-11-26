@@ -171,7 +171,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={streetAddress}
                         onChange={(e) => setStreetAddress(e.target.value)}
-                        placeholder="123 Main Street"
+                       
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
@@ -185,7 +185,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           required
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          placeholder="Addis Ababa"
+                         
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
@@ -198,7 +198,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           required
                           value={phoneNumber}
                           onChange={(e) => setPhoneNumber(e.target.value)}
-                          placeholder="+251 912 345 678"
+                         
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
@@ -273,7 +273,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                               type="tel"
                               value={phoneNumber}
                               onChange={(e) => setPhoneNumber(e.target.value)}
-                              placeholder="+251 91 123 4567"
+                             
                               className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono text-slate-900 dark:text-white"
                               onClick={(e) => e.stopPropagation()}
                             />
@@ -322,7 +322,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                             type="text"
                             value={cardNumber}
                             onChange={(e) => setCardNumber(e.target.value)}
-                            placeholder="Card Number"
+                           
                             className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"
                             onClick={(e) => e.stopPropagation()}
                           />
@@ -331,7 +331,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                               type="text"
                               value={cardExpiry}
                               onChange={(e) => setCardExpiry(e.target.value)}
-                              placeholder="MM/YY"
+                             
                               className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"
                               onClick={(e) => e.stopPropagation()}
                             />
@@ -339,7 +339,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                               type="text"
                               value={cardCvv}
                               onChange={(e) => setCardCvv(e.target.value)}
-                              placeholder="CVV"
+                             
                               className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"
                               onClick={(e) => e.stopPropagation()}
                             />
@@ -394,7 +394,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                             type="text"
                             value={bankTxRef}
                             onChange={(e) => setBankTxRef(e.target.value)}
-                            placeholder="Enter Transaction Reference (e.g. FT26301A9)"
+                           
                             className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"
                             onClick={(e) => e.stopPropagation()}
                           />

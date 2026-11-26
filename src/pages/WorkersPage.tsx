@@ -182,7 +182,7 @@ export const WorkersPage: React.FC = () => {
             type="text"
             value={filters.search || ''}
             onChange={(e) => updateFilters({ ...filters, search: e.target.value })}
-            placeholder="Search services... (try: 'pipe leak fix' or 'electrical rewiring')"
+           
             className="w-full pl-3 pr-2 py-2 text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 bg-transparent focus:outline-none"
           />
           {filters.search && (

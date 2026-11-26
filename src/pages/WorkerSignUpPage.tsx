@@ -234,7 +234,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="First Name"
                   type="text"
-                  placeholder="e.g. Abebe"
+                 
                   required
                   value={formData.firstName}
                   onChange={(e) => handleInputChange('firstName', e.target.value)}
@@ -244,7 +244,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Last Name"
                   type="text"
-                  placeholder="e.g. Tadesse"
+                 
                   required
                   value={formData.lastName}
                   onChange={(e) => handleInputChange('lastName', e.target.value)}
@@ -256,7 +256,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Email Address"
                   type="email"
-                  placeholder="name@example.com"
+                 
                   required
                   value={formData.email}
                   onChange={(e) => handleInputChange('email', e.target.value)}
@@ -267,7 +267,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Contact Phone Number"
                   type="tel"
-                  placeholder="+251 91 123 4567"
+                 
                   required
                   value={formData.phone}
                   onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -294,7 +294,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Professional Title / Headline"
                   type="text"
-                  placeholder="Master Plumber & Pipe Specialist"
+                 
                   required
                   value={formData.tradeTitle}
                   onChange={(e) => handleInputChange('tradeTitle', e.target.value)}
@@ -341,7 +341,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Service Neighborhoods (comma-separated)"
                   type="text"
-                  placeholder="Bole, Kazanchis, Sarbet, CMC"
+                 
                   required
                   value={formData.serviceAreas}
                   onChange={(e) => handleInputChange('serviceAreas', e.target.value)}
@@ -352,7 +352,7 @@ export const WorkerSignUpPage: React.FC = () => {
               <FormTextarea
                 label="Trade Bio / Experience Summary"
                 rows={3}
-                placeholder="Highlight your key skills, notable past projects, and customer satisfaction approach..."
+               
                 required
                 value={formData.bio}
                 onChange={(e) => handleInputChange('bio', e.target.value)}
@@ -363,7 +363,7 @@ export const WorkerSignUpPage: React.FC = () => {
               <FormInput
                 label="Licenses or Trade Certificates (Optional)"
                 type="text"
-                placeholder="E.g. Master Plumber Level IV, OSHA Safety Certificate"
+               
                 value={formData.certifications}
                 onChange={(e) => handleInputChange('certifications', e.target.value)}
                 leftIcon={<Award className="w-4 h-4" />}
@@ -380,7 +380,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Password"
                   type="password"
-                  placeholder="Min 8 characters"
+                 
                   required
                   value={formData.password}
                   onChange={(e) => handleInputChange('password', e.target.value)}
@@ -391,7 +391,7 @@ export const WorkerSignUpPage: React.FC = () => {
                 <FormInput
                   label="Confirm Password"
                   type="password"
-                  placeholder="Repeat password"
+                 
                   required
                   value={formData.confirmPassword}
                   onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
