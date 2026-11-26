@@ -4,9 +4,11 @@ import { useThemeLanguage, Language } from '../../context/ThemeLanguageContext';
 
 interface LanguageThemeControlsProps {
   className?: string;
+  showLanguage?: boolean;
+  showTheme?: boolean;
 }
 
-export const LanguageThemeControls: React.FC<LanguageThemeControlsProps> = ({ className = '' }) => {
+export const LanguageThemeControls: React.FC<LanguageThemeControlsProps> = ({ className = '', showLanguage = true, showTheme = true }) => {
   const { lang, setLang, theme, toggleTheme } = useThemeLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -38,6 +40,7 @@ export const LanguageThemeControls: React.FC<LanguageThemeControlsProps> = ({ cl
     <div className={`flex items-center gap-2 relative ${className}`} ref={dropdownRef}>
       
       {/* Globe Icon Button to open Language Selection Dropdown */}
+      {showLanguage && (
       <div className="relative">
         <button
           type="button"
@@ -88,8 +91,10 @@ export const LanguageThemeControls: React.FC<LanguageThemeControlsProps> = ({ cl
           </div>
         )}
       </div>
+      )}
 
       {/* Night / Light Mode Toggle */}
+      {showTheme && (
       <button
         type="button"
         onClick={toggleTheme}
@@ -103,6 +108,7 @@ export const LanguageThemeControls: React.FC<LanguageThemeControlsProps> = ({ cl
           <Moon className="w-4 h-4 stroke-[2]" />
         )}
       </button>
+      )}
 
     </div>
   );
