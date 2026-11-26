@@ -41,6 +41,7 @@ import { Card } from '../components/common/Card';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { adminService, authService } from '../services/api';
+import { realDb } from '../services/realDb';
 import { postService, getTradeBenchmark } from '../services/postService';
 import { WorkerPost } from '../types';
 
@@ -235,53 +236,8 @@ export const AdminDashboard: React.FC = () => {
     }
   ]);
 
-  // User Accounts
-  const [users, setUsers] = useState<AdminUserRecord[]>([
-    {
-      id: 'user-01',
-      email: 'bethlehem.t@gmail.com',
-      first_name: 'Bethlehem',
-      last_name: 'Tadesse',
-      full_name: 'Bethlehem Tadesse',
-      role: 'customer',
-      phone_number: '+251911234567',
-      is_active: true,
-      created_at: '2026-09-12'
-    },
-    {
-      id: 'user-02',
-      email: 'abebe.b@gmail.com',
-      first_name: 'Abebe',
-      last_name: 'Bikila',
-      full_name: 'Abebe Bikila',
-      role: 'worker',
-      phone_number: '+251922334455',
-      is_active: true,
-      created_at: '2026-08-01'
-    },
-    {
-      id: 'user-03',
-      email: 'yonas.g@outlook.com',
-      first_name: 'Yonas',
-      last_name: 'Gebre',
-      full_name: 'Yonas Gebre',
-      role: 'customer',
-      phone_number: '+251928881234',
-      is_active: true,
-      created_at: '2026-10-02'
-    },
-    {
-      id: 'user-04',
-      email: 'predatory.worker@example.com',
-      first_name: 'Mulugeta',
-      last_name: 'Bekele',
-      full_name: 'Mulugeta Bekele',
-      role: 'worker',
-      phone_number: '+251944556677',
-      is_active: false,
-      created_at: '2026-07-20'
-    }
-  ]);
+  // User Accounts — loaded from the real database (workers + customers + admins)
+  const [users, setUsers] = useState<AdminUserRecord[]>([]);
 
   // Audit Logs
   const [auditLogs, setAuditLogs] = useState<AdminAuditRecord[]>([
@@ -450,12 +406,49 @@ export const AdminDashboard: React.FC = () => {
   // CONTROLLER ACTIONS: User Oversight
   // -------------------------------------------------------------
 
-  const handleToggleUserStatus = (user: AdminUserRecord) => {
+  // Load REAL users (workers + customers + admins) from the database
+  const loadUsers = async () => {
+    await realDb.ensureInitialized();
+    const records: AdminUserRecord[] = realDb.getAllUsers().map((u: any) => ({
+      id: u.id,
+      email: u.email,
+      first_name: u.firstName || '',
+      last_name: u.lastName || '',
+      full_name: `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.email,
+      role: u.role,
+      phone_number: u.phoneNumber || '',
+      is_active: u.isActive !== false,
+      created_at: u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '',
+    }));
+    setUsers(records);
+  };
+
+  useEffect(() => {
+    loadUsers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleToggleUserStatus = async (user: AdminUserRecord) => {
     const nextStatus = !user.is_active;
-    setUsers(prev => prev.map(u => u.id === user.id ? { ...u, is_active: nextStatus } : u));
+    realDb.setUserStatus(user.id, nextStatus);
+    await adminService.updateUserStatus(user.id, nextStatus).catch(() => {});
+    await loadUsers();
     setNotice({
       type: 'success',
       text: `Account for ${user.full_name} (${user.email}) is now ${nextStatus ? 'Active' : 'Suspended'}.`
+    });
+  };
+
+  // ADMIN: permanently delete a user account (worker or customer)
+  const handleDeleteUser = async (user: AdminUserRecord) => {
+    const confirmed = window.confirm(`Permanently delete ${user.full_name} (${user.email})?\n\nThis removes the account and any worker profile. This cannot be undone.`);
+    if (!confirmed) return;
+
+    realDb.deleteUser(user.id);
+    await loadUsers();
+    setNotice({
+      type: 'success',
+      text: `Account for ${user.full_name} (${user.email}) has been permanently deleted.`
     });
   };
 
@@ -489,65 +482,7 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-16">
       
-      {/* Top Regulatory Authority Bar */}
-      <header className="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-brand-800 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
-              <Scale className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">TEGAGN REGULATORY AUTHORITY</span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200">
-                  Government-Style Oversight
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                Marketplace Consumer Protection • Price Gouging Sentinel • Worker Dispute Mediation
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 self-end sm:self-auto">
-            <div className="text-right hidden sm:block">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Regulator Session</span>
-              <span className="text-xs font-bold text-brand-700 font-mono">{currentUser?.email || 'admin@gmail.com'}</span>
-            </div>
-
-            <button
-              onClick={handleAdminSignOut}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-colors cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out</span>
-            </button>
-          </div>
-
-        </div>
-      </header>
-
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-
-        {/* Prominent Regulatory Controller Notice */}
-        <div className="bg-brand-50/70 border border-brand-200 rounded-2xl p-4 text-xs text-brand-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Scale className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-bold text-sm text-brand-950">Marketplace Controller & Anti-Price-Gouging Terminal</p>
-              <p className="text-brand-800 mt-0.5">
-                Worker job releases must be reviewed and price-checked here before going live to customers. <strong>Service booking is strictly disabled for platform administrators.</strong>
-              </p>
-            </div>
-          </div>
-          <div className="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 shadow-2xs">
-            <Lock className="w-3.5 h-3.5 text-amber-500" />
-            <span>Inspection Mode • Booking Restricted</span>
-          </div>
-        </div>
 
         {/* Global Notice Alert */}
         {notice && (
@@ -1170,7 +1105,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
               <h2 className="font-extrabold text-base text-slate-900">User & Participant Oversight</h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Suspend abusive accounts or reactivate compliant users to ensure marketplace integrity.
+                Full admin control over every worker &amp; customer account — suspend, reactivate, or permanently delete.
               </p>
             </div>
 
@@ -1213,16 +1148,25 @@ export const AdminDashboard: React.FC = () => {
                         )}
                       </td>
                       <td className="p-4 text-right">
-                        <button
-                          onClick={() => handleToggleUserStatus(u)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                            u.is_active 
-                              ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
-                              : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                          }`}
-                        >
-                          {u.is_active ? 'Suspend Account' : 'Reactivate'}
-                        </button>
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            onClick={() => handleToggleUserStatus(u)}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                              u.is_active 
+                                ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
+                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                            }`}
+                          >
+                            {u.is_active ? 'Suspend' : 'Reactivate'}
+                          </button>
+                          <button
+                            onClick={() => handleDeleteUser(u)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer"
+                            title="Permanently delete account"
+                          >
+                            Delete Account
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}

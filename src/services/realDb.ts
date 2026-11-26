@@ -30,6 +30,7 @@ export interface DbWorkerProfile {
 const USERS_STORAGE_KEY = 'tegagn_real_db_users_v3';
 const BACKUP_USERS_KEY = 'tegagn_users_permanent_registry';
 const WORKERS_STORAGE_KEY = 'tegagn_real_db_workers_v3';
+const DELETED_USERS_KEY = 'tegagn_deleted_users';
 
 // Cryptographic password hashing using Web Crypto SHA-256
 export async function hashPassword(password: string): Promise<string> {
@@ -160,7 +161,15 @@ class RealDatabase {
           // keep seeded workers
         }
 
-        // 5. Persist merged dataset back to primary and backup storage
+        // 5. Honor admin-deleted accounts: tombstoned users never come back (seeds included)
+        const deletedEmails = this.getDeletedEmails();
+        if (deletedEmails.length > 0) {
+          const del = new Set(deletedEmails);
+          this.users = this.users.filter(u => !del.has(u.email.toLowerCase()));
+          this.workers = this.workers.filter(w => this.users.some(u => u.id === w.userId));
+        }
+
+        // 6. Persist merged dataset back to primary and backup storage
         this.persist();
       } catch (e) {
         console.warn('Error synchronizing database storage:', e);
@@ -401,7 +410,7 @@ class RealDatabase {
     }
   }
 
-  private async ensureInitialized(): Promise<void> {
+  async ensureInitialized(): Promise<void> {
     if (!this.initialized) {
       await this.init();
     }
@@ -739,6 +748,35 @@ class RealDatabase {
 
   setUserStatus(userId: string, isActive: boolean): void {
     this.users = this.users.map(u => u.id === userId ? { ...u, isActive } : u);
+    this.persist();
+  }
+
+  /** Returns the list of admin-deleted account emails (tombstones). */
+  getDeletedEmails(): string[] {
+    if (typeof window === 'undefined') return [];
+    try {
+      return JSON.parse(localStorage.getItem(DELETED_USERS_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  /** ADMIN: permanently delete a user account (worker or customer) and its worker profile. */
+  deleteUser(userIdOrEmail: string): void {
+    const key = (userIdOrEmail || '').trim().toLowerCase();
+    const target = this.users.find(u => u.id === userIdOrEmail || u.email.toLowerCase() === key);
+    const email = (target?.email || key).toLowerCase();
+    const id = target?.id;
+
+    // Tombstone so the account can't come back (even seeded ones) on reload
+    const deleted = this.getDeletedEmails();
+    if (email && !deleted.includes(email)) deleted.push(email);
+    if (typeof window !== 'undefined') {
+      try { localStorage.setItem(DELETED_USERS_KEY, JSON.stringify(deleted)); } catch { /* ignore */ }
+    }
+
+    this.users = this.users.filter(u => u.id !== id && u.email.toLowerCase() !== email);
+    this.workers = this.workers.filter(w => w.userId !== id && this.users.some(u => u.id === w.userId));
     this.persist();
   }
 }
