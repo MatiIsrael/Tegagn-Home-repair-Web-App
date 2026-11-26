@@ -8,7 +8,6 @@ import {
   CheckCircle, 
   AlertCircle 
 } from 'lucide-react';
-import { PLACEHOLDER_WORKERS } from '../data/mockData';
 import { FormInput, FormTextarea } from '../components/common/FormInput';
 import { Select } from '../components/common/Select';
 import { Button } from '../components/common/Button';
@@ -16,21 +15,20 @@ import { Card } from '../components/common/Card';
 
 export const WorkerProfileEdit: React.FC = () => {
   const navigate = useNavigate();
-  const worker = PLACEHOLDER_WORKERS[0]; // Abebe Tadesse
 
   const [formData, setFormData] = useState({
-    tradeTitle: worker.tradeTitle,
-    hourlyRate: worker.hourlyRate.toString(),
-    experienceYears: worker.experienceYears.toString(),
-    bio: worker.bio,
-    city: worker.city,
-    serviceAreas: worker.serviceAreas.join(', '),
-    trade: worker.trade,
+    tradeTitle: '',
+    hourlyRate: '',
+    experienceYears: '',
+    bio: '',
+    city: '',
+    serviceAreas: '',
+    trade: '',
   });
 
-  const [skills, setSkills] = useState<string[]>(worker.skills);
+  const [skills, setSkills] = useState<string[]>([]);
   const [newSkill, setNewSkill] = useState('');
-  const [certifications, setCertifications] = useState<string[]>(worker.certifications);
+  const [certifications, setCertifications] = useState<string[]>([]);
   const [newCert, setNewCert] = useState('');
   const [isSaved, setIsSaved] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
