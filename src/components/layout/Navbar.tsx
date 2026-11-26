@@ -17,7 +17,6 @@ import {
   Sparkles,
   Star,
   HelpCircle,
-  MessageSquare,
   Compass,
   PlusCircle,
   Camera,
@@ -124,7 +123,6 @@ export const Navbar: React.FC = () => {
       ? [
           { name: 'My Orders', path: '/customer/dashboard?tab=orders', icon: <ShoppingBag className="w-4 h-4 text-amber-500" /> },
           { name: 'Rate Pros', path: '/customer/dashboard?tab=rate', icon: <Star className="w-4 h-4 text-amber-500" /> },
-          { name: 'AI Chat', path: '/customer/dashboard?tab=support', icon: <MessageSquare className="w-4 h-4 text-amber-500" /> },
         ]
       : []),
     ...(!isHomePage && (isWorkerContext || (storedUser && storedUser.role === 'worker'))
